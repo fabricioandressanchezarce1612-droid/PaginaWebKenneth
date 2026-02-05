@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Cliente | Lumina</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .dashboard-header {
+            background: linear-gradient(135deg, #2086ca 0%, #004499 100%);
+            color: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: #FFD700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        .logout-btn {
+            background: #FFD700;
+            color: #1a1a1a;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+        }
+
+        .dashboard-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .welcome-section {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #0066cc;
+        }
+
+        .welcome-section h2 {
+            color: #0066cc;
+            margin-bottom: 0.5rem;
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .servicio-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .servicio-card:hover {
+            border-color: #0066cc;
+            box-shadow: 0 8px 20px rgba(0, 102, 204, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .servicio-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .servicio-card h3 {
+            color: #0066cc;
+            margin-bottom: 0.5rem;
+        }
+
+        .servicio-card p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .servicio-card .btn-small {
+            background: #0066cc;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .servicio-card .btn-small:hover {
+            background: #004499;
+        }
+
+        .mis-solicitudes {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .mis-solicitudes h3 {
+            color: #0066cc;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 0.5rem;
+        }
+
+        .solicitud-item {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .solicitud-info h4 {
+            color: #1a1a1a;
+            margin-bottom: 0.25rem;
+        }
+
+        .solicitud-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .solicitud-estado {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .estado-pendiente {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .estado-en-proceso {
+            background: #cce5ff;
+            color: #004499;
+        }
+
+        .estado-completado {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .sin-solicitudes {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .solicitud-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado/Navegación -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1 style="color: var(--primary-color); font-size: 1.8rem; margin: 0;">LUMINA PRO</h1>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="user-info">
+            <div class="user-avatar">👤</div>
+            <div>
+                <p style="margin: 0; font-size: 0.9rem; opacity: 0.9;">Bienvenido</p>
+                <h3 style="margin: 0;" id="user-email">Cliente</h3>
+            </div>
+        </div>
+        <button class="logout-btn" id="logout-btn">Cerrar Sesión</button>
+    </div>
+
+    <!-- Contenido Dashboard -->
+    <div class="dashboard-content">
+        <!-- Sección de Bienvenida -->
+        <div class="welcome-section">
+            <h2>👋 Bienvenido a tu Área de Cliente</h2>
+            <p>Desde aquí puedes solicitar servicios de iluminación, ver el estado de tus solicitudes y contactar directamente con nosotros.</p>
+        </div>
+
+        <!-- Servicios Disponibles -->
+        <h2 style="margin: 2rem 0 1rem 0; color: #0066cc;">🌟 Servicios Disponibles</h2>
+        <div class="servicios-grid">
+            <div class="servicio-card">
+                <div class="icon">💡</div>
+                <h3>Solicitar Producto</h3>
+                <p>Obtén información sobre nuestros sistemas de iluminación.</p>
+                <button class="btn-small">Solicitar →</button>
+            </div>
+
+            <div class="servicio-card">
+                <div class="icon">📊</div>
+                <h3>Diseño Fotométrico</h3>
+                <p>Solicita un diseño profesional para tu espacio.</p>
+                <button class="btn-small">Solicitar →</button>
+            </div>
+
+            <div class="servicio-card">
+                <div class="icon">🔍</div>
+                <h3>Inspección de Campo</h3>
+                <p>Evaluamos tu sistema de iluminación actual.</p>
+                <button class="btn-small">Solicitar →</button>
+            </div>
+
+            <div class="servicio-card">
+                <div class="icon">⚡</div>
+                <h3>Mejora de Iluminación</h3>
+                <p>Optimiza tu sistema para mejor eficiencia.</p>
+                <button class="btn-small">Solicitar →</button>
+            </div>
+        </div>
+
+        <!-- Mis Solicitudes -->
+        <div class="mis-solicitudes">
+            <h3>📋 Mis Solicitudes de Contacto</h3>
+            <div id="solicitudes-container">
+                <div class="sin-solicitudes">
+                    <p>No hay solicitudes aún. ¡Crea una para empezar!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de Contacto -->
+        <section style="margin: 3rem 0;">
+            <div style="background: white; border-radius: 8px; padding: 2rem; box-shadow: var(--shadow);">
+                <h3 style="color: #0066cc; margin-bottom: 1.5rem;">📝 Formulario de Solicitud</h3>
+                
+                <form id="cliente-contacto-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="empresa">Empresa</label>
+                        <input type="text" id="empresa" name="empresa">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipo-servicio">Tipo de Servicio Requerido *</label>
+                        <select id="tipo-servicio" name="tipo-servicio" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="venta">Venta de Productos</option>
+                            <option value="diseño">Diseño y Simulación</option>
+                            <option value="inspeccion">Inspección de Campo</option>
+                            <option value="mejora">Mejora de Iluminación</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje *</label>
+                        <textarea id="mensaje" name="mensaje" required placeholder="Cuéntanos sobre tu proyecto..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; min-height: 150px;"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Enviar Solicitud</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Lumina. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function() {
+                    localStorage.clear();
+                    window.location.href = '../login.html';
+                });
+            }
+
+            document.querySelectorAll('.servicio-card').forEach((card) => {
+                card.addEventListener('click', function() {
+                    const form = document.querySelector('form');
+                    if (form) {
+                        form.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script type="module">
+        import { auth, db } from '../js/firebase-config.js';
+        import { signOut } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+        import { collection, addDoc, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+        // Verificar autenticación
+        if (!localStorage.getItem('userEmail') || localStorage.getItem('userType') !== 'cliente') {
+            window.location.href = '../login.html';
+        }
+
+        const userEmail = localStorage.getItem('userEmail');
+        document.getElementById('user-email').textContent = userEmail;
+
+        // Logout
+        async function logout() {
+            try {
+                await signOut(auth);
+            } catch (error) {
+                console.error('Error al cerrar sesión:', error);
+            } finally {
+                localStorage.clear();
+                window.location.href = '../login.html';
+            }
+        }
+
+        // Cargar solicitudes del cliente
+        async function cargarSolicitudes() {
+            try {
+                const solicitudesRef = collection(db, "solicitudes");
+                const q = query(solicitudesRef, where("email", "==", userEmail));
+                const querySnapshot = await getDocs(q);
+
+                const container = document.getElementById('solicitudes-container');
+                
+                if (querySnapshot.empty) {
+                    container.innerHTML = '<div class="sin-solicitudes"><p>No hay solicitudes aún. ¡Crea una para empezar!</p></div>';
+                    return;
+                }
+
+                let html = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const estado = data.estado || 'pendiente';
+                    const fecha = data.fecha ? new Date(data.fecha.toDate()).toLocaleDateString('es-CR') : 'Sin fecha';
+                    
+                    html += `
+                        <div class="solicitud-item">
+                            <div class="solicitud-info">
+                                <h4>${data.tipoServicio || 'Sin especificar'}</h4>
+                                <p>Enviado: ${fecha}</p>
+                                <p style="font-size: 0.85rem; color: #999;">ID: ${doc.id.substring(0, 8)}...</p>
+                            </div>
+                            <span class="solicitud-estado estado-${estado}">${estado.toUpperCase()}</span>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML = html;
+            } catch (error) {
+                console.error('Error cargando solicitudes:', error);
+            }
+        }
+
+        // Enviar solicitud
+        document.getElementById('cliente-contacto-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            try {
+                const docRef = await addDoc(collection(db, "solicitudes"), {
+                    nombre: document.getElementById('nombre').value,
+                    email: document.getElementById('email').value,
+                    telefono: document.getElementById('telefono').value,
+                    empresa: document.getElementById('empresa').value,
+                    tipoServicio: document.getElementById('tipo-servicio').value,
+                    mensaje: document.getElementById('mensaje').value,
+                    fecha: serverTimestamp(),
+                    estado: 'pendiente',
+                    leida: false
+                });
+
+                alert('✓ Solicitud enviada correctamente. El administrador la revisará pronto.');
+                document.getElementById('cliente-contacto-form').reset();
+                cargarSolicitudes();
+
+            } catch (error) {
+                alert('❌ Error al enviar: ' + error.message);
+            }
+        });
+
+        function scrollToContacto() {
+            document.querySelector('form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Eventos UI
+        const logoutBtn = document.getElementById('logout-btn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', logout);
+        }
+
+        document.querySelectorAll('.servicio-card').forEach((card) => {
+            card.addEventListener('click', scrollToContacto);
+        });
+
+        // Cargar solicitudes al abrir
+        cargarSolicitudes();
+    </script>
+</body>
+</html>

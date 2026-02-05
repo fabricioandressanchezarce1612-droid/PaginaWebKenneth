@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin | Lumina</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #FFD700 0%, #ffed4e 100%);
+            color: #1a1a1a;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-avatar {
+            width: 50px;
+            height: 50px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .logout-btn {
+            background: #e63946;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #d62828;
+            transform: translateY(-2px);
+        }
+
+        .admin-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .stat-card h3 {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 0 0 0.5rem 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .tabla-solicitudes {
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .tabla-header {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #2a2a2a 100%);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tabla-header h2 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .tabla-header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-action {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-descargar {
+            background: var(--primary-color);
+            color: #1a1a1a;
+        }
+
+        .btn-descargar:hover {
+            background: #ffed4e;
+        }
+
+        .btn-limpiar {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-limpiar:hover {
+            background: #e63946;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            background: var(--light-bg);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        tbody td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tbody tr:hover {
+            background: var(--light-bg);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-pendiente {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-en-proceso {
+            background: #cce5ff;
+            color: #004499;
+        }
+
+        .badge-completado {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-no-leida {
+            background: #e7f0ff;
+            color: #0066cc;
+            font-weight: 700;
+        }
+
+        .btn-ver {
+            background: var(--accent-color);
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-ver:hover {
+            background: #0052a3;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: var(--secondary-color);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-field {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-field label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .modal-field p {
+            margin: 0;
+            color: var(--text-light);
+            padding: 0.75rem;
+            background: var(--light-bg);
+            border-radius: 4px;
+        }
+
+        .modal-field textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+            min-height: 100px;
+        }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .modal-actions select {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .modal-actions button {
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-actualizar {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-actualizar:hover {
+            background: #0052a3;
+        }
+
+        .btn-modal-cerrar {
+            background: var(--text-light);
+            color: white;
+        }
+
+        .btn-modal-cerrar:hover {
+            background: var(--text-dark);
+        }
+
+        .sin-solicitudes {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .tabla-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .tabla-header-actions {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .btn-action {
+                width: 100%;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            thead th,
+            tbody td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .modal-content {
+                max-width: 95vw;
+                max-height: 95vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado/Navegación -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1 style="color: var(--primary-color); font-size: 1.8rem; margin: 0;">LUMINA PRO</h1>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Admin Header -->
+    <div class="admin-header">
+        <div class="admin-info">
+            <div class="admin-avatar">🔐</div>
+            <div>
+                <p style="margin: 0; font-size: 0.9rem; opacity: 0.8;">Panel de Administración</p>
+                <h3 style="margin: 0;" id="admin-email">Admin</h3>
+            </div>
+        </div>
+        <button class="logout-btn" onclick="logout()">Cerrar Sesión</button>
+    </div>
+
+    <!-- Contenido Admin -->
+    <div class="admin-content">
+        <!-- Estadísticas -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>📊 Total de Solicitudes</h3>
+                <div class="stat-number" id="total-solicitudes">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>⏳ Pendientes de Revisar</h3>
+                <div class="stat-number" id="pendientes">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>⚙️ En Proceso</h3>
+                <div class="stat-number" id="en-proceso">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>✅ Completadas</h3>
+                <div class="stat-number" id="completadas">0</div>
+            </div>
+        </div>
+
+        <!-- Tabla de Solicitudes -->
+        <div class="tabla-solicitudes">
+            <div class="tabla-header">
+                <h2>📋 Solicitudes de Clientes</h2>
+                <div class="tabla-header-actions">
+                    <button class="btn-action btn-descargar" onclick="descargarCSV()">📥 Descargar CSV</button>
+                    <button class="btn-action btn-limpiar" onclick="limpiarTodas()">🗑️ Limpiar</button>
+                </div>
+            </div>
+
+            <div id="tabla-container"></div>
+        </div>
+    </div>
+
+    <!-- Modal para Ver Detalles -->
+    <div id="modal-detalle" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Detalles de Solicitud</h2>
+                <button class="close-modal" onclick="cerrarModal()">✕</button>
+            </div>
+
+            <div class="modal-field">
+                <label>Nombre:</label>
+                <p id="modal-nombre"></p>
+            </div>
+
+            <div class="modal-field">
+                <label>Email:</label>
+                <p id="modal-email"></p>
+            </div>
+
+            <div class="modal-field">
+                <label>Teléfono:</label>
+                <p id="modal-telefono"></p>
+            </div>
+
+            <div class="modal-field">
+                <label>Empresa:</label>
+                <p id="modal-empresa"></p>
+            </div>
+
+            <div class="modal-field">
+                <label>Tipo de Servicio:</label>
+                <p id="modal-tipo"></p>
+            </div>
+
+            <div class="modal-field">
+                <label>Mensaje:</label>
+                <p id="modal-mensaje" style="white-space: pre-wrap;"></p>
+            </div>
+
+            <div class="modal-field">
+                <label>Fecha:</label>
+                <p id="modal-fecha"></p>
+            </div>
+
+            <div class="modal-actions">
+                <select id="modal-estado">
+                    <option value="pendiente">Pendiente</option>
+                    <option value="en-proceso">En Proceso</option>
+                    <option value="completado">Completado</option>
+                </select>
+                <button class="btn-actualizar" onclick="actualizarEstado()">Actualizar Estado</button>
+            </div>
+
+            <button class="btn-action btn-modal-cerrar" style="width: 100%; margin-top: 1rem;" onclick="cerrarModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Lumina. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { auth, db } from '../js/firebase-config.js';
+        import { signOut } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+        import { collection, getDocs, doc, updateDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+        // Verificar autenticación
+        if (!localStorage.getItem('userEmail') || localStorage.getItem('userType') !== 'admin') {
+            window.location.href = '../login.html';
+        }
+
+        const adminEmail = localStorage.getItem('userEmail');
+        document.getElementById('admin-email').textContent = adminEmail;
+
+        let solicitudes = [];
+        let solicitudActual = null;
+
+        // Logout
+        window.logout = async function() {
+            await signOut(auth);
+            localStorage.clear();
+            window.location.href = '../login.html';
+        };
+
+        // Cargar solicitudes
+        async function cargarSolicitudes() {
+            try {
+                const q = query(collection(db, "solicitudes"), orderBy("fecha", "desc"));
+                const querySnapshot = await getDocs(q);
+                
+                solicitudes = [];
+                querySnapshot.forEach((doc) => {
+                    solicitudes.push({
+                        id: doc.id,
+                        ...doc.data()
+                    });
+                });
+
+                mostrarTabla();
+                actualizarEstadisticas();
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // Mostrar tabla
+        function mostrarTabla() {
+            const container = document.getElementById('tabla-container');
+
+            if (solicitudes.length === 0) {
+                container.innerHTML = '<div class="sin-solicitudes"><p>📭 No hay solicitudes aún</p></div>';
+                return;
+            }
+
+            let html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Servicio</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            solicitudes.forEach((sol) => {
+                const fecha = sol.fecha ? new Date(sol.fecha.toDate()).toLocaleDateString('es-CR') : '-';
+                const estado = sol.estado || 'pendiente';
+                const leida = sol.leida ? '' : '<span class="badge badge-no-leida">NEW</span>';
+
+                html += `
+                    <tr>
+                        <td>${sol.nombre} ${leida}</td>
+                        <td>${sol.email}</td>
+                        <td>${sol.tipoServicio}</td>
+                        <td>${fecha}</td>
+                        <td><span class="badge badge-${estado}">${estado.toUpperCase()}</span></td>
+                        <td><button class="btn-ver" onclick="abrirModal('${sol.id}')">Ver →</button></td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        // Actualizar estadísticas
+        function actualizarEstadisticas() {
+            document.getElementById('total-solicitudes').textContent = solicitudes.length;
+            document.getElementById('pendientes').textContent = solicitudes.filter(s => !s.estado || s.estado === 'pendiente').length;
+            document.getElementById('en-proceso').textContent = solicitudes.filter(s => s.estado === 'en-proceso').length;
+            document.getElementById('completadas').textContent = solicitudes.filter(s => s.estado === 'completado').length;
+        }
+
+        // Abrir modal
+        window.abrirModal = function(id) {
+            solicitudActual = solicitudes.find(s => s.id === id);
+            
+            document.getElementById('modal-nombre').textContent = solicitudActual.nombre;
+            document.getElementById('modal-email').textContent = solicitudActual.email;
+            document.getElementById('modal-telefono').textContent = solicitudActual.telefono || '-';
+            document.getElementById('modal-empresa').textContent = solicitudActual.empresa || '-';
+            document.getElementById('modal-tipo').textContent = solicitudActual.tipoServicio;
+            document.getElementById('modal-mensaje').textContent = solicitudActual.mensaje;
+            document.getElementById('modal-estado').value = solicitudActual.estado || 'pendiente';
+            
+            const fecha = solicitudActual.fecha ? new Date(solicitudActual.fecha.toDate()).toLocaleString('es-CR') : '-';
+            document.getElementById('modal-fecha').textContent = fecha;
+
+            document.getElementById('modal-detalle').classList.add('active');
+        };
+
+        // Cerrar modal
+        window.cerrarModal = function() {
+            document.getElementById('modal-detalle').classList.remove('active');
+        };
+
+        // Actualizar estado
+        window.actualizarEstado = async function() {
+            if (!solicitudActual) return;
+
+            const nuevoEstado = document.getElementById('modal-estado').value;
+            
+            try {
+                await updateDoc(doc(db, "solicitudes", solicitudActual.id), {
+                    estado: nuevoEstado,
+                    leida: true
+                });
+
+                alert('✓ Estado actualizado');
+                cerrarModal();
+                cargarSolicitudes();
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        };
+
+        // Descargar CSV
+        window.descargarCSV = function() {
+            if (solicitudes.length === 0) {
+                alert('No hay solicitudes para descargar');
+                return;
+            }
+
+            let csv = 'Nombre,Email,Teléfono,Empresa,Servicio,Mensaje,Estado,Fecha\n';
+            solicitudes.forEach(s => {
+                const fecha = s.fecha ? new Date(s.fecha.toDate()).toLocaleString('es-CR') : '-';
+                csv += `"${s.nombre}","${s.email}","${s.telefono || ''}","${s.empresa || ''}","${s.tipoServicio}","${s.mensaje.replace(/"/g, '""')}","${s.estado || 'pendiente'}","${fecha}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `solicitudes-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        };
+
+        // Limpiar todas
+        window.limpiarTodas = async function() {
+            if (!confirm('⚠️ ¿Eliminar TODAS las solicitudes?')) return;
+
+            try {
+                for (let sol of solicitudes) {
+                    await deleteDoc(doc(db, "solicitudes", sol.id));
+                }
+                alert('✓ Todas las solicitudes han sido eliminadas');
+                cargarSolicitudes();
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        };
+
+        // Cargar al abrir
+        cargarSolicitudes();
+
+        // Actualizar cada 10 segundos
+        setInterval(cargarSolicitudes, 10000);
+    </script>
+</body>
+</html>

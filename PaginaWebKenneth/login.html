@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Lumina</title>
+    <script type="module">
+        import { auth } from './js/firebase-config.js';
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+        
+        // Si el usuario ya está autenticado, redirigir al inicio
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            padding: 2.5rem;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h1 {
+            color: #FFD700;
+            font-size: 1.8rem;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 8px rgba(0, 102, 204, 0.2);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 102, 204, 0.3);
+        }
+
+        .login-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            background: #ff6b6b;
+            color: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .success-message {
+            background: #51cf66;
+            color: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: #ddd;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 10px;
+            position: relative;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .admin-login {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .admin-login p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-btn {
+            width: 100%;
+            padding: 12px;
+            background: #FFD700;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .admin-btn:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .back-link a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .back-link a:hover {
+            color: #004499;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #0066cc;
+            margin-top: 1rem;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #0066cc;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 0.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 1.5rem;
+                margin: 20px;
+            }
+
+            .login-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                <svg width="80" height="90" viewBox="0 0 100 120" style="flex-shrink: 0;">
+                    <!-- Rayos del foco -->
+                    <line x1="50" y1="5" x2="50" y2="15" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="75" y1="15" x2="68" y2="22" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="85" y1="35" x2="75" y2="35" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="75" y1="55" x2="68" y2="48" stroke="#00BCD4" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="25" y1="15" x2="32" y2="22" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="15" y1="35" x2="25" y2="35" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="25" y1="55" x2="32" y2="48" stroke="#00BCD4" stroke-width="3" stroke-linecap="round"/>
+                    
+                    <!-- Cuerpo del foco con degradado -->
+                    <defs>
+                        <linearGradient id="focoGradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#00BCD4;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <!-- Vidrio del foco -->
+                    <path d="M 30 25 Q 25 40 30 55 L 70 55 Q 75 40 70 25 Z" fill="url(#focoGradient3)" stroke="#0066cc" stroke-width="1.5"/>
+                    
+                    <!-- Patrón de diamantes en el vidrio -->
+                    <circle cx="42" cy="35" r="2.5" fill="white" opacity="0.6"/>
+                    <circle cx="58" cy="35" r="2.5" fill="white" opacity="0.6"/>
+                    <circle cx="50" cy="45" r="2.5" fill="white" opacity="0.6"/>
+                    
+                    <!-- Base del foco -->
+                    <rect x="40" y="55" width="20" height="3" fill="#0066cc"/>
+                    <rect x="38" y="58" width="24" height="3" fill="#0066cc"/>
+                    <rect x="40" y="61" width="20" height="2" fill="#0066cc"/>
+                </svg>
+                <div style="text-align: center;">
+                    <h1 style="color: #0066cc; font-size: 2.2rem; margin: 0; font-weight: 800; letter-spacing: 2px;">LUMINA</h1>
+                    <p style="color: #FFD700; font-size: 0.9rem; margin: 0.25rem 0 0 0; font-weight: 700; letter-spacing: 1px;">PRO</p>
+                    <p style="color: #999; font-size: 0.85rem; margin-top: 0.5rem;">Iluminación Profesional</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="error-message" class="error-message"></div>
+        <div id="success-message" class="success-message"></div>
+
+        <!-- Botón Google -->
+        <button type="button" class="btn-google" id="btn-google-login" style="width: 100%; padding: 12px; background: white; border: 2px solid #ddd; border-radius: 6px; cursor: pointer; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: all 0.3s ease;">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/googleg-icon.png" alt="Google" style="width: 20px;">
+            Continuar con Google
+        </button>
+
+        <!-- Formulario para Cliente -->
+        <form id="cliente-form" aria-label="Login Cliente" >
+            <a id="cliente-login"></a>
+            <h3 style="text-align: center; color: #0066cc; margin-bottom: 1.5rem;">🔓 Cliente</h3>
+            
+            <div class="form-group">
+                <label for="cliente-email">Correo Electrónico:</label>
+                <input type="email" id="cliente-email" required placeholder="tu@email.com">
+            </div>
+
+            <div class="form-group">
+                <label for="cliente-password">Contraseña:</label>
+                <input type="password" id="cliente-password" required placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="login-button" id="cliente-btn">Iniciar Sesión como Cliente</button>
+        </form>
+
+        <div class="divider"><span>O</span></div>
+
+        <!-- Formulario para Admin -->
+        <form id="admin-form" aria-label="Login Administrador">
+            <a id="admin-login"></a>
+            <h3 style="text-align: center; color: #FFD700; margin-bottom: 1.5rem;">🔐 Administrador</h3>
+            
+            <div class="form-group">
+                <label for="admin-email">Correo del Admin:</label>
+                <input type="email" id="admin-email" required placeholder="admin@email.com">
+            </div>
+
+            <div class="form-group">
+                <label for="admin-password">Contraseña:</label>
+                <input type="password" id="admin-password" required placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="login-button admin-btn" id="admin-btn">Iniciar Sesión como Admin</button>
+        </form>
+
+        <div class="back-link">
+            <a href="index.html">← Volver a Inicio</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth } from './js/firebase-config.js';
+        import { 
+            signInWithEmailAndPassword,
+            signInWithPopup,
+            GoogleAuthProvider 
+        } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+
+        const errorMessage = document.getElementById('error-message');
+        const successMessage = document.getElementById('success-message');
+        const clienteForm = document.getElementById('cliente-form');
+        const adminForm = document.getElementById('admin-form');
+        const googleProvider = new GoogleAuthProvider();
+
+        // Mostrar mensaje
+        function showMessage(message, isError = false) {
+            if (isError) {
+                errorMessage.textContent = message;
+                errorMessage.style.display = 'block';
+                successMessage.style.display = 'none';
+                setTimeout(() => errorMessage.style.display = 'none', 5000);
+            } else {
+                successMessage.textContent = message;
+                successMessage.style.display = 'block';
+                errorMessage.style.display = 'none';
+            }
+        }
+
+        // Google Login
+        document.getElementById('btn-google-login').addEventListener('click', async () => {
+            try {
+                const result = await signInWithPopup(auth, googleProvider);
+                const user = result.user;
+
+                localStorage.setItem('userEmail', user.email);
+                localStorage.setItem('userType', 'cliente');
+
+                showMessage('✓ ¡Bienvenido!', false);
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+
+            } catch (error) {
+                showMessage('❌ Error: ' + error.message, true);
+            }
+        });
+
+        // Login Cliente
+        clienteForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('cliente-email').value;
+            const password = document.getElementById('cliente-password').value;
+
+            try {
+                document.getElementById('cliente-btn').disabled = true;
+                document.getElementById('cliente-btn').textContent = 'Cargando...';
+
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                
+                // Guardar tipo de usuario
+                localStorage.setItem('userType', 'cliente');
+                localStorage.setItem('userEmail', email);
+                
+                showMessage('✓ Iniciando sesión...', false);
+                setTimeout(() => {
+                    window.location.href = 'pages/cliente-dashboard.html';
+                }, 1500);
+
+            } catch (error) {
+                showMessage('❌ Error: ' + error.message, true);
+                document.getElementById('cliente-btn').disabled = false;
+                document.getElementById('cliente-btn').textContent = 'Iniciar Sesión como Cliente';
+            }
+        });
+
+        // Login Admin
+        adminForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('admin-email').value;
+            const password = document.getElementById('admin-password').value;
+
+            try {
+                document.getElementById('admin-btn').disabled = true;
+                document.getElementById('admin-btn').textContent = 'Cargando...';
+
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                
+                // Verificar si es admin
+                if (email === 'admin@iluminacioncr.com' || email.includes('admin')) {
+                    localStorage.setItem('userType', 'admin');
+                    localStorage.setItem('userEmail', email);
+                    
+                    showMessage('✓ Bienvenido Admin...', false);
+                    setTimeout(() => {
+                        window.location.href = 'pages/admin-dashboard.html';
+                    }, 1500);
+                } else {
+                    await auth.signOut();
+                    showMessage('❌ Solo administradores autorizados', true);
+                    document.getElementById('admin-btn').disabled = false;
+                    document.getElementById('admin-btn').textContent = 'Iniciar Sesión como Admin';
+                }
+
+            } catch (error) {
+                showMessage('❌ Error: ' + error.message, true);
+                document.getElementById('admin-btn').disabled = false;
+                document.getElementById('admin-btn').textContent = 'Iniciar Sesión como Admin';
+            }
+        });
+    </script>
+</body>
+</html>

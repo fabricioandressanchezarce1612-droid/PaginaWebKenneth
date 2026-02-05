@@ -1,0 +1,90 @@
+/* ========================================
+   DISEÑO RESPONSIVO
+   ======================================== */
+
+/* Tablets (768px y menores) */
+@media (max-width: 768px) {
+    .navbar .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .servicios-grid,
+    .especialidades-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .intro h2,
+    .especialidades h2,
+    .contacto h2 {
+        font-size: 1.8rem;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+/* Celulares (480px y menores) */
+@media (max-width: 480px) {
+    .logo h1 {
+        font-size: 1.4rem;
+    }
+
+    .hero {
+        padding: 50px 20px;
+        min-height: 300px;
+    }
+
+    .hero-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .hero-content p {
+        font-size: 0.9rem;
+    }
+
+    .servicio-card,
+    .especialidad-item {
+        padding: 1.5rem;
+    }
+
+    .servicio-card .icon {
+        font-size: 2rem;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    section {
+        padding: 40px 20px !important;
+    }
+}
+
+/* Pantallas grandes (1200px+) */
+@media (min-width: 1200px) {
+    .servicios-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .especialidades-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

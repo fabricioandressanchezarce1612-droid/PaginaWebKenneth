@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin | Lumina</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .admin-panel {
+            min-height: 100vh;
+            background: var(--light-bg);
+        }
+
+        .admin-sidebar {
+            background: var(--secondary-color);
+            color: white;
+            width: 250px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 2rem 0;
+        }
+
+        .admin-sidebar h2 {
+            padding: 1rem 1.5rem;
+            margin: 0 0 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--primary-color);
+        }
+
+        .admin-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .admin-menu li {
+            margin: 0;
+        }
+
+        .admin-menu a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .admin-menu a:hover,
+        .admin-menu a.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: var(--primary-color);
+        }
+
+        .admin-main {
+            margin-left: 250px;
+            padding: 2rem;
+        }
+
+        .admin-header {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .admin-header h1 {
+            margin: 0;
+            color: var(--secondary-color);
+        }
+
+        .btn-new {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-new:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+        }
+
+        .productos-table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            width: 100%;
+        }
+
+        .productos-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .productos-table th {
+            background: var(--light-bg);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            color: var(--secondary-color);
+            border-bottom: 2px solid #ddd;
+        }
+
+        .productos-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .productos-table tr:hover {
+            background: var(--light-bg);
+        }
+
+        .btn-editar,
+        .btn-eliminar {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-editar {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-editar:hover {
+            background: #0052a3;
+        }
+
+        .btn-eliminar {
+            background: #ff4444;
+            color: white;
+        }
+
+        .btn-eliminar:hover {
+            background: #e63946;
+        }
+
+        /* MODAL PARA AGREGAR/EDITAR PRODUCTOS */
+        .modal-form {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-form.active {
+            display: flex;
+        }
+
+        .modal-form-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-guardar {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-guardar:hover {
+            background: #ffed4e;
+        }
+
+        .btn-cancelar {
+            background: #ddd;
+            color: var(--secondary-color);
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancelar:hover {
+            background: #bbb;
+        }
+
+        .sin-productos {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                width: 100%;
+                height: auto;
+                position: static;
+                padding: 1rem 0;
+            }
+
+            .admin-main {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .admin-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .productos-table {
+                overflow-x: auto;
+            }
+
+            .modal-form-content {
+                max-width: 95vw;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-panel">
+        <!-- SIDEBAR -->
+        <nav class="admin-sidebar">
+            <h2>🔐 Admin Panel</h2>
+            <ul class="admin-menu">
+                <li><a href="#" class="menu-item active" data-page="productos">📦 Productos</a></li>
+                <li><a href="#" class="menu-item" data-page="solicitudes">📋 Solicitudes</a></li>
+                <li><a href="#" class="menu-item" data-page="ordenes">🛒 Órdenes</a></li>
+                <li><a href="index.html" style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">← Volver a Inicio</a></li>
+                <li><a href="#" onclick="logout()" style="border-top: 1px solid rgba(255,255,255,0.2); color: #ff4444;">🚪 Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="admin-main">
+            <!-- PRODUCTOS -->
+            <div id="page-productos" class="page active">
+                <div class="admin-header">
+                    <h1>📦 Gestionar Productos</h1>
+                    <button class="btn-new" onclick="abrirFormProducto()">+ Agregar Producto</button>
+                </div>
+
+                <div class="productos-table">
+                    <div id="productos-list"></div>
+                </div>
+            </div>
+
+            <!-- SOLICITUDES -->
+            <div id="page-solicitudes" class="page">
+                <div class="admin-header">
+                    <h1>📋 Solicitudes de Clientes</h1>
+                </div>
+
+                <div class="productos-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Email</th>
+                                <th>Servicio</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="solicitudes-list"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ÓRDENES -->
+            <div id="page-ordenes" class="page">
+                <div class="admin-header">
+                    <h1>🛒 Órdenes de Compra</h1>
+                </div>
+
+                <div class="productos-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Orden</th>
+                                <th>Cliente</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordenes-list"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE PRODUCTO -->
+    <div id="modal-producto" class="modal-form">
+        <div class="modal-form-content">
+            <button class="modal-close" onclick="cerrarFormProducto()">✕</button>
+            <h2 id="modal-title">Agregar Producto</h2>
+
+            <form id="form-producto">
+                <div class="form-group">
+                    <label for="prod-nombre">Nombre del Producto *</label>
+                    <input type="text" id="prod-nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="prod-descripcion">Descripción *</label>
+                    <textarea id="prod-descripcion" required></textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="prod-categoria">Categoría</label>
+                        <input type="text" id="prod-categoria" placeholder="Iluminación LED">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prod-precio">Precio ($) *</label>
+                        <input type="number" id="prod-precio" required step="0.01">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="prod-icono">Ícono (emoji)</label>
+                        <input type="text" id="prod-icono" placeholder="💡">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prod-rating">Calificación</label>
+                        <input type="number" id="prod-rating" step="0.1" min="0" max="5" placeholder="4.5">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="prod-imagen">📸 Imagen del Producto</label>
+                    <input type="file" id="prod-imagen" accept="image/*">
+                    <small style="color: #666; display: block; margin-top: 5px;">PNG, JPG o WebP (máx 5MB)</small>
+                    <div id="image-preview" style="margin-top: 1rem; display: none;">
+                        <img id="preview-img" style="max-width: 200px; max-height: 200px; border-radius: 6px;" alt="Preview">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="prod-caracteristicas">Características</label>
+                    <textarea id="prod-caracteristicas" placeholder="Características principales del producto"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-guardar">💾 Guardar Producto</button>
+                    <button type="button" class="btn-cancelar" onclick="cerrarFormProducto()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, db, storage } from '../js/firebase-config.js';
+        import { 
+            onAuthStateChanged,
+            signOut 
+        } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+        import { 
+            collection, 
+            getDocs,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            doc,
+            serverTimestamp,
+            query,
+            where
+        } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+        import {
+            ref,
+            uploadBytes,
+            getDownloadURL,
+            deleteObject
+        } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-storage.js";
+
+        let productoActual = null;
+
+        // Preview de imagen
+        document.getElementById('prod-imagen').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('preview-img').src = event.target.result;
+                    document.getElementById('image-preview').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Verificar autenticación
+        onAuthStateChanged(auth, (user) => {
+            if (!user || !user.email.includes('admin')) {
+                window.location.href = '../login.html';
+            }
+        });
+
+        // Cargar productos
+        async function cargarProductos() {
+            try {
+                const querySnapshot = await getDocs(collection(db, "productos"));
+                let html = '<table><thead><tr><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Acciones</th></tr></thead><tbody>';
+
+                if (querySnapshot.empty) {
+                    document.getElementById('productos-list').innerHTML = '<div class="sin-productos">No hay productos aún</div>';
+                    return;
+                }
+
+                querySnapshot.forEach((doc) => {
+                    const prod = doc.data();
+                    html += `
+                        <tr>
+                            <td>${prod.nombre}</td>
+                            <td>${prod.categoria || '-'}</td>
+                            <td>$${prod.precio}</td>
+                            <td>
+                                <button class="btn-editar" onclick="editarProducto('${doc.id}')">Editar</button>
+                                <button class="btn-eliminar" onclick="eliminarProducto('${doc.id}')">Eliminar</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                html += '</tbody></table>';
+                document.getElementById('productos-list').innerHTML = html;
+
+                // Cargar solicitudes
+                cargarSolicitudes();
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function cargarSolicitudes() {
+            try {
+                const querySnapshot = await getDocs(collection(db, "solicitudes"));
+                let html = '';
+
+                querySnapshot.forEach((doc) => {
+                    const sol = doc.data();
+                    const fecha = sol.fecha ? new Date(sol.fecha.toDate()).toLocaleDateString('es-CR') : '-';
+                    html += `
+                        <tr>
+                            <td>${sol.nombre}</td>
+                            <td>${sol.email}</td>
+                            <td>${sol.tipoServicio}</td>
+                            <td>${sol.estado || 'pendiente'}</td>
+                            <td>${fecha}</td>
+                        </tr>
+                    `;
+                });
+
+                document.getElementById('solicitudes-list').innerHTML = html || '<tr><td colspan="5" style="text-align:center; padding: 2rem;">Sin solicitudes</td></tr>';
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // Abrir formulario
+        window.abrirFormProducto = function() {
+            productoActual = null;
+            document.getElementById('form-producto').reset();
+            document.getElementById('modal-title').textContent = 'Agregar Producto';
+            document.getElementById('modal-producto').classList.add('active');
+        };
+
+        window.cerrarFormProducto = function() {
+            document.getElementById('modal-producto').classList.remove('active');
+        };
+
+        // Editar producto
+        window.editarProducto = async function(id) {
+            try {
+                const docRef = await getDocs(collection(db, "productos"));
+                let prod = null;
+
+                docRef.forEach((doc) => {
+                    if (doc.id === id) {
+                        prod = { id: doc.id, ...doc.data() };
+                    }
+                });
+
+                if (!prod) return;
+
+                productoActual = prod;
+                document.getElementById('prod-nombre').value = prod.nombre;
+                document.getElementById('prod-descripcion').value = prod.descripcion;
+                document.getElementById('prod-categoria').value = prod.categoria || '';
+                document.getElementById('prod-precio').value = prod.precio;
+                document.getElementById('prod-icono').value = prod.icono || '';
+                document.getElementById('prod-rating').value = prod.rating || '';
+                document.getElementById('prod-caracteristicas').value = prod.caracteristicas || '';
+                document.getElementById('modal-title').textContent = 'Editar Producto';
+                document.getElementById('modal-producto').classList.add('active');
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        };
+
+        // Guardar producto
+        document.getElementById('form-producto').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const producto = {
+                nombre: document.getElementById('prod-nombre').value,
+                descripcion: document.getElementById('prod-descripcion').value,
+                categoria: document.getElementById('prod-categoria').value,
+                precio: parseFloat(document.getElementById('prod-precio').value),
+                icono: document.getElementById('prod-icono').value,
+                rating: parseFloat(document.getElementById('prod-rating').value) || 4.5,
+                caracteristicas: document.getElementById('prod-caracteristicas').value
+            };
+
+            try {
+                const btn = document.querySelector('.btn-guardar');
+                const textoOriginal = btn.textContent;
+                btn.disabled = true;
+                btn.textContent = 'Subiendo...';
+
+                // Manejar imagen
+                const imageFile = document.getElementById('prod-imagen').files[0];
+                if (imageFile) {
+                    const nombreImagen = `productos/${Date.now()}_${imageFile.name}`;
+                    const storageRef = ref(storage, nombreImagen);
+                    
+                    await uploadBytes(storageRef, imageFile);
+                    const urlImagen = await getDownloadURL(storageRef);
+                    
+                    producto.imagenURL = urlImagen;
+                    producto.imagenRuta = nombreImagen;
+                }
+
+                if (productoActual) {
+                    // Editar - eliminar imagen antigua si existe
+                    if (productoActual.imagenRuta && imageFile) {
+                        try {
+                            await deleteObject(ref(storage, productoActual.imagenRuta));
+                        } catch (error) {
+                            console.log('No se pudo eliminar imagen anterior:', error);
+                        }
+                    }
+                    await updateDoc(doc(db, "productos", productoActual.id), producto);
+                    alert('✓ Producto actualizado');
+                } else {
+                    // Crear
+                    await addDoc(collection(db, "productos"), producto);
+                    alert('✓ Producto creado');
+                }
+
+                btn.disabled = false;
+                btn.textContent = textoOriginal;
+                cerrarFormProducto();
+                cargarProductos();
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+                document.querySelector('.btn-guardar').disabled = false;
+                document.querySelector('.btn-guardar').textContent = '💾 Guardar Producto';
+            }
+        });
+
+        // Eliminar producto
+        window.eliminarProducto = async function(id) {
+            if (!confirm('¿Eliminar este producto?')) return;
+
+            try {
+                await deleteDoc(doc(db, "productos", id));
+                alert('✓ Producto eliminado');
+                cargarProductos();
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        };
+
+        // Navegación de páginas
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+
+                const page = item.dataset.page;
+                document.getElementById('page-' + page).classList.add('active');
+                item.classList.add('active');
+            });
+        });
+
+        // Logout
+        window.logout = async function() {
+            await signOut(auth);
+            window.location.href = '../login.html';
+        };
+
+        cargarProductos();
+    </script>
+</body>
+</html>

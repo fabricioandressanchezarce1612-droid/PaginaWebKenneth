@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Lumina</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .checkout-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .checkout-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .checkout-section h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section h3 {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .resumen-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .resumen-item:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #ff4444;
+        }
+
+        .btn-comprar-final {
+            width: 100%;
+            padding: 15px;
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        .btn-comprar-final:hover {
+            background: #e63946;
+            transform: translateY(-2px);
+        }
+
+        .btn-volver {
+            background: white;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-volver:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .payment-option {
+            border: 2px solid #ddd;
+            padding: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .payment-option:hover {
+            border-color: var(--accent-color);
+        }
+
+        .payment-option input[type="radio"] {
+            margin-right: 0.5rem;
+        }
+
+        .payment-option label {
+            margin: 0;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .codigo-descuento {
+            background: var(--light-bg);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .codigo-input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .codigo-input-group input {
+            flex: 1;
+        }
+
+        .codigo-input-group button {
+            padding: 10px 20px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div style="background: white; border-bottom: 1px solid #ddd; padding: 1rem 0;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center;">
+            <h1 style="color: var(--primary-color); margin: 0; font-size: 1.6rem; font-weight: 800;">LUMINA PRO</h1>
+            <a href="../index.html" class="btn-volver">← Continuar Comprando</a>
+        </div>
+    </div>
+
+    <!-- CHECKOUT -->
+    <div class="checkout-container">
+        <h1 style="color: var(--secondary-color);">🛒 Finalizar Compra</h1>
+
+        <div class="checkout-grid">
+            <!-- FORMULARIO -->
+            <div class="checkout-section">
+                <!-- DATOS PERSONALES -->
+                <div class="form-section">
+                    <h3>📋 Información Personal</h3>
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono *</label>
+                        <input type="tel" id="telefono" required>
+                    </div>
+                </div>
+
+                <!-- DIRECCIÓN DE ENVÍO -->
+                <div class="form-section">
+                    <h3>📍 Dirección de Envío</h3>
+                    <div class="form-group">
+                        <label for="direccion">Dirección *</label>
+                        <input type="text" id="direccion" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ciudad">Ciudad *</label>
+                            <input type="text" id="ciudad" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="codigopostal">Código Postal</label>
+                            <input type="text" id="codigopostal">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="notas">Notas de Entrega (Opcional)</label>
+                        <textarea id="notas" placeholder="Ej: Dejar con el portero"></textarea>
+                    </div>
+                </div>
+
+                <!-- MÉTODO DE PAGO -->
+                <div class="form-section">
+                    <h3>💳 Método de Pago</h3>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="pago" value="tarjeta" checked>
+                            <label>Tarjeta de Crédito/Débito</label>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="pago" value="transferencia">
+                            <label>Transferencia Bancaria</label>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- CÓDIGO DE DESCUENTO -->
+                <div class="codigo-descuento">
+                    <p style="margin: 0 0 1rem 0; font-weight: 600;">¿Tienes un código de descuento?</p>
+                    <div class="codigo-input-group">
+                        <input type="text" id="codigo-descuento" placeholder="Ingresa tu código">
+                        <button onclick="aplicarDescuento()">Aplicar</button>
+                    </div>
+                </div>
+
+                <button class="btn-comprar-final" onclick="completarCompra()">✓ Completar Compra</button>
+            </div>
+
+            <!-- RESUMEN -->
+            <div class="checkout-section">
+                <h2>📦 Resumen de Compra</h2>
+
+                <div id="resumen-items"></div>
+
+                <div style="margin-top: 1rem;">
+                    <div class="resumen-item">
+                        <span>Subtotal:</span>
+                        <span>$<span id="subtotal">0</span></span>
+                    </div>
+                    <div class="resumen-item">
+                        <span>Envío:</span>
+                        <span>$<span id="envio">0</span></span>
+                    </div>
+                    <div class="resumen-item">
+                        <span>Descuento:</span>
+                        <span>-$<span id="descuento-total">0</span></span>
+                    </div>
+                    <div class="resumen-item">
+                        <span>TOTAL:</span>
+                        <span>$<span id="total-final">0</span></span>
+                    </div>
+                </div>
+
+                <div style="background: var(--light-bg); padding: 1rem; border-radius: 6px; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-light);">
+                    <p><strong>✓ 100% Seguro</strong> - Tus datos están protegidos</p>
+                    <p><strong>🚚 Envío Gratis</strong> - Para compras mayores a $50</p>
+                    <p><strong>↩️ Devoluciones</strong> - Hasta 30 días</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: 3rem;">
+        <div class="container">
+            <p>&copy; 2026 Lumina. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { auth, db } from '../js/firebase-config.js';
+        import { 
+            onAuthStateChanged,
+            currentUser
+        } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+        import { 
+            collection,
+            addDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+        const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        const costo_envio = 10;
+        const productosPrecio = {};
+
+        // Verificar autenticación
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = '../login.html';
+            } else {
+                document.getElementById('email').value = user.email;
+            }
+        });
+
+        // Cargar carrito
+        function cargarCarrito() {
+            let html = '';
+            let subtotal = 0;
+
+            carrito.forEach(item => {
+                const itemTotal = item.precio * item.cantidad;
+                subtotal += itemTotal;
+                productosPrecio[item.id] = item.precio;
+
+                html += `
+                    <div class="resumen-item">
+                        <span>
+                            ${item.nombre}
+                            <br>
+                            <small>x${item.cantidad}</small>
+                        </span>
+                        <span>$${itemTotal.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+
+            document.getElementById('resumen-items').innerHTML = html;
+            document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+
+            const envio_costo = subtotal > 50 ? 0 : costo_envio;
+            document.getElementById('envio').textContent = envio_costo.toFixed(2);
+            document.getElementById('total-final').textContent = (subtotal + envio_costo).toFixed(2);
+        }
+
+        // Aplicar descuento
+        window.aplicarDescuento = function() {
+            const codigo = document.getElementById('codigo-descuento').value;
+            
+            // Códigos de prueba
+            const codigos = {
+                'DESCUENTO10': 0.10,
+                'DESCUENTO20': 0.20,
+                'WELCOME5': 0.05
+            };
+
+            if (!codigo || !codigos[codigo]) {
+                alert('Código inválido');
+                return;
+            }
+
+            const subtotal = parseFloat(document.getElementById('subtotal').textContent);
+            const descuentoMonto = subtotal * codigos[codigo];
+            const envio = parseFloat(document.getElementById('envio').textContent);
+            const total = subtotal - descuentoMonto + envio;
+
+            document.getElementById('descuento-total').textContent = descuentoMonto.toFixed(2);
+            document.getElementById('total-final').textContent = total.toFixed(2);
+
+            alert('✓ Descuento aplicado: -$' + descuentoMonto.toFixed(2));
+        };
+
+        // Completar compra
+        window.completarCompra = async function() {
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const telefono = document.getElementById('telefono').value;
+            const direccion = document.getElementById('direccion').value;
+            const ciudad = document.getElementById('ciudad').value;
+            const total = parseFloat(document.getElementById('total-final').textContent);
+
+            if (!nombre || !email || !telefono || !direccion || !ciudad) {
+                alert('Por favor completa todos los campos requeridos');
+                return;
+            }
+
+            try {
+                const orden = await addDoc(collection(db, "ordenes"), {
+                    cliente: nombre,
+                    email: email,
+                    telefono: telefono,
+                    direccion: direccion,
+                    ciudad: ciudad,
+                    notas: document.getElementById('notas').value,
+                    productos: carrito,
+                    total: total,
+                    metodo_pago: document.querySelector('input[name="pago"]:checked').value,
+                    estado: 'pendiente',
+                    fecha: serverTimestamp()
+                });
+
+                alert('✓ ¡Compra realizada exitosamente!\n\nNúmero de orden: ' + orden.id);
+                
+                localStorage.removeItem('carrito');
+                setTimeout(() => {
+                    window.location.href = '../index.html';
+                }, 2000);
+
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        };
+
+        cargarCarrito();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iluminacióncr-CHz | Tienda de Sistemas de Iluminación</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ACCESO RÁPIDO */
+        .access-hero {
+            background: #f5f8ff;
+            border-bottom: 1px solid #e3e9ff;
+            padding: 2.5rem 20px;
+            text-align: center;
+        }
+
+        .access-hero h2 {
+            color: var(--secondary-color);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .access-hero p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .access-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-access-primary,
+        .btn-access-secondary {
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-access-primary {
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            color: white;
+        }
+
+        .btn-access-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-access-secondary {
+            background: white;
+            color: #0066cc;
+            border: 2px solid #0066cc;
+        }
+
+        .btn-access-secondary:hover {
+            background: #0066cc;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* HEADER MEJORADO */
+        .header-top {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-tienda {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-tienda h1 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 2rem;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px 10px 35px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 8px rgba(0, 102, 204, 0.2);
+        }
+
+        .search-bar svg {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            pointer-events: none;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .carrito-badge {
+            position: relative;
+        }
+
+        .carrito-badge a {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .carrito-badge a:hover {
+            color: var(--primary-color);
+        }
+
+        .carrito-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4444;
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-login {
+            background: var(--accent-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-login:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+        }
+
+        .btn-user {
+            background: white;
+            color: var(--accent-color);
+            padding: 10px 20px;
+            border: 2px solid var(--accent-color);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-user:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* NAVBAR TOOLS */
+        .navbar-tools {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            position: relative;
+        }
+
+        .tool-btn {
+            background: transparent;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tool-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #FFD700;
+        }
+
+        /* LANGUAGE DROPDOWN */
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            min-width: 150px;
+        }
+
+        .language-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .lang-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border: none;
+            background: white;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #333;
+            transition: background 0.2s ease;
+        }
+
+        .lang-option:hover {
+            background: #f5f5f5;
+        }
+
+        .lang-option.active {
+            background: #e3f2fd;
+            color: #0066cc;
+            font-weight: 600;
+        }
+
+        .lang-option .flag {
+            font-size: 1.2rem;
+        }
+
+        /* SEARCH OVERLAY */
+        .search-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 46, 0.75);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 10vh;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .search-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .search-container {
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 1.25rem 4rem 1.25rem 1.5rem;
+            font-size: 1.5rem;
+            border: 2px solid #FFD700;
+            border-radius: 50px;
+            background: white;
+            color: #333;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-container input:focus {
+            border-color: #0066cc;
+            box-shadow: 0 0 30px rgba(0, 102, 204, 0.3);
+        }
+
+        .search-close {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-close:hover {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* HERO PROFESIONAL CON SLIDER */
+        .hero-tienda {
+            position: relative;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            overflow: hidden;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 0;
+        }
+
+        .hero-slider {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.05);
+            animation: heroSlide 24s ease-in-out infinite;
+        }
+
+        .hero-slide:nth-child(1) { animation-delay: 0s; }
+        .hero-slide:nth-child(2) { animation-delay: 8s; }
+        .hero-slide:nth-child(3) { animation-delay: 16s; }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(5, 20, 60, 0.85) 0%, rgba(0, 40, 120, 0.7) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-tienda h2 {
+            font-size: 2.8rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-tienda p {
+            font-size: 1.2rem;
+            margin-bottom: 1.75rem;
+            opacity: 0.95;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        @keyframes heroSlide {
+            0% { opacity: 0; transform: scale(1.06); }
+            5% { opacity: 1; transform: scale(1.03); }
+            30% { opacity: 1; transform: scale(1.01); }
+            40% { opacity: 0; transform: scale(1.02); }
+            100% { opacity: 0; transform: scale(1.02); }
+        }
+
+        /* PRODUCTOS DESTACADOS */
+        .productos-destacados {
+            background: white;
+            padding: 5rem 20px;
+        }
+
+        .productos-header-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .productos-title-content {
+            margin-bottom: 2rem;
+        }
+
+        .productos-titulo {
+            font-size: 3rem;
+            color: #1a1a2e;
+            margin: 0 0 1.5rem 0;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .productos-descripcion {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.8;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .btn-read-more {
+            background: #FF6B35;
+            color: white;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .btn-read-more:hover {
+            background: #ff5520;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .productos-tabs {
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 3rem;
+            padding: 0 0 1rem 0;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0 0 15px 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            position: relative;
+            bottom: -2px;
+        }
+
+        .tab-btn:hover {
+            color: #1a1a2e;
+        }
+
+        .tab-btn.active {
+            color: #1a1a2e;
+            border-bottom-color: #FF6B35;
+        }
+
+        .productos-grid-destacados {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .producto-card-destacado {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .producto-card-destacado:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .producto-imagen-destacado {
+            width: 100%;
+            height: 280px;
+            background: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .producto-imagen-destacado img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 20px;
+        }
+
+        .producto-info-destacado {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .producto-nombre-destacado {
+            font-size: 0.95rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        @media (max-width: 768px) {
+            .productos-header-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .productos-titulo {
+                font-size: 1.8rem;
+            }
+
+            .productos-grid-destacados {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        /* FILTROS */
+        .filtros-section {
+            background: var(--light-bg);
+            padding: 2rem 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .filtros-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filtro-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filtro-group label {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .filtro-group select,
+        .filtro-group input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        /* GRID DE PRODUCTOS */
+        .productos-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 20px;
+        }
+
+        .productos-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .productos-header h2 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .producto-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .producto-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .producto-imagen {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            overflow: hidden;
+        }
+
+        .producto-info {
+            padding: 1.5rem;
+        }
+
+        .producto-categoria {
+            color: var(--accent-color);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .producto-nombre {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: var(--secondary-color);
+            min-height: 2.4em;
+        }
+
+        .producto-descripcion {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .producto-precio {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff4444;
+            margin-bottom: 0.5rem;
+        }
+
+        .producto-precio-original {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+            margin-right: 0.5rem;
+        }
+
+        .producto-rating {
+            color: #ffc107;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .producto-acciones {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .btn-info {
+            background: white;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-info:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-comprar {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-comprar:hover {
+            background: #e63946;
+        }
+
+        .sin-productos {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+            grid-column: 1/-1;
+        }
+
+        /* MODAL */
+        .modal-producto {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-producto.active {
+            display: flex;
+        }
+
+        .modal-producto-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-bar {
+                max-width: 100%;
+                margin: 0;
+            }
+
+            .productos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+
+            .producto-acciones {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-tienda h2 {
+                font-size: 1.8rem;
+            }
+
+            .filtros-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        /* Floating Contact Widget */
+        .contact-widget-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8C5A 100%);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .contact-widget-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(255, 107, 53, 0.5);
+        }
+
+        .contact-widget-button svg {
+            width: 30px;
+            height: 30px;
+            color: white;
+        }
+
+        /* Contact Modal */
+        .contact-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .contact-modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .contact-modal-header {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8C5A 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-modal-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .contact-modal-header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        .contact-modal-body {
+            padding: 2rem;
+        }
+
+        .contact-modal-body .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-modal-body label {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        .contact-modal-body input,
+        .contact-modal-body textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        .contact-modal-body input:focus,
+        .contact-modal-body textarea:focus {
+            outline: none;
+            border-color: #FF6B35;
+            box-shadow: 0 0 6px rgba(255, 107, 53, 0.2);
+        }
+
+        .contact-modal-body textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .contact-modal-body button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8C5A 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-modal-body button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .success-message-modal {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #28a745;
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .contact-widget-button {
+                bottom: 20px;
+                right: 20px;
+                width: 55px;
+                height: 55px;
+            }
+
+            .contact-modal-content {
+                width: 95%;
+                margin: 20% auto;
+            }
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-widget-button {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #25D366 0%, #20BA58 100%);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        .whatsapp-widget-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-widget-button i {
+            font-size: 28px;
+            color: white;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: #f9f9f9;
+            padding: 5rem 20px;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .faq-title {
+            font-size: 2.5rem;
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .faq-subtitle {
+            font-size: 1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            background: white;
+            border: none;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #f5f5f5;
+            color: #FF6B35;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: #FF6B35;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-question.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            color: #666;
+            line-height: 1.8;
+            border-top: 1px solid #e0e0e0;
+            background: #fafafa;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .faq-title {
+                font-size: 2rem;
+            }
+
+            .faq-question {
+                font-size: 1rem;
+                padding: 1.2rem;
+            }
+
+            .whatsapp-widget-button {
+                bottom: 90px;
+                right: 20px;
+                width: 55px;
+                height: 55px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo" style="display: flex; align-items: center; gap: 1rem;">
+                <svg width="45" height="50" viewBox="0 0 100 120" style="flex-shrink: 0;">
+                    <!-- Rayos del foco -->
+                    <line x1="50" y1="5" x2="50" y2="15" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="75" y1="15" x2="68" y2="22" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="85" y1="35" x2="75" y2="35" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="75" y1="55" x2="68" y2="48" stroke="#00BCD4" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="25" y1="15" x2="32" y2="22" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="15" y1="35" x2="25" y2="35" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="25" y1="55" x2="32" y2="48" stroke="#00BCD4" stroke-width="3" stroke-linecap="round"/>
+                    
+                    <!-- Cuerpo del foco con degradado -->
+                    <defs>
+                        <linearGradient id="focoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#00BCD4;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <!-- Vidrio del foco -->
+                    <path d="M 30 25 Q 25 40 30 55 L 70 55 Q 75 40 70 25 Z" fill="url(#focoGradient)" stroke="#0066cc" stroke-width="1.5"/>
+                    
+                    <!-- Patrón de diamantes en el vidrio -->
+                    <circle cx="42" cy="35" r="2.5" fill="white" opacity="0.6"/>
+                    <circle cx="58" cy="35" r="2.5" fill="white" opacity="0.6"/>
+                    <circle cx="50" cy="45" r="2.5" fill="white" opacity="0.6"/>
+                    
+                    <!-- Base del foco -->
+                    <rect x="40" y="55" width="20" height="3" fill="#0066cc"/>
+                    <rect x="38" y="58" width="24" height="3" fill="#0066cc"/>
+                    <rect x="40" y="61" width="20" height="2" fill="#0066cc"/>
+                </svg>
+                <div>
+                    <h1 style="margin: 0; font-size: 1.4rem; font-weight: 800; letter-spacing: 2px;">LUMINA</h1>
+                    <p style="margin: 0; font-size: 0.75rem; color: #FFD700; font-weight: 700; letter-spacing: 1px;">PRO</p>
+                </div>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="pages/about-us.html">About Us</a></li>
+                    <li><a href="pages/productos.html">Productos</a></li>
+                    <li><a href="pages/servicios.html">Servicios</a></li>
+                    <li><a href="pages/contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="navbar-tools">
+                <button class="tool-btn" id="search-toggle" onclick="toggleSearch()" title="Buscar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <button class="tool-btn" id="language-toggle" onclick="toggleLanguage()" title="Cambiar idioma">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                </button>
+                <div class="language-dropdown" id="language-dropdown">
+                    <button onclick="changeLanguage('es')" class="lang-option active" data-lang="es">
+                        <span class="flag">🇪🇸</span> Español
+                    </button>
+                    <button onclick="changeLanguage('en')" class="lang-option" data-lang="en">
+                        <span class="flag">🇺🇸</span> English
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BARRA DE BÚSQUEDA -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Buscar productos..." autocomplete="off">
+            <button class="search-close" onclick="toggleSearch()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero-tienda">
+        <div class="hero-slider" aria-hidden="true">
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=2000&q=80');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=80');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=2000&q=80');"></div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2>Iluminación LED Profesional para Proyectos Exigentes</h2>
+            <p>Diseñamos, suministramos e instalamos sistemas LED de alto rendimiento para espacios industriales, comerciales y urbanos.</p>
+            <div class="access-buttons" style="justify-content:center;">
+                <a class="btn-access-primary" href="pages/contacto.html">Solicitar asesoría</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS DESTACADOS -->
+    <section class="productos-destacados">
+        <div class="container">
+            <div class="productos-header-section">
+                <div class="productos-title-content">
+                    <h2 class="productos-titulo">PRODUCT</h2>
+                    <p class="productos-descripcion">Looking for high-quality LED light fixtures for your home or business? Look no further than CHZ Lighting! As a specialized LED light manufacturer, we offer a wide range of top-notch LED lighting products, including LED street lighting, outdoor LED garden lights, solar street lights, high street lighting, LED flood lights, industrial lighting, etc. Our products are designed to provide exceptional brightness, energy efficiency, and long-lasting performance. Whether you need lighting solutions for roadway lighting, sports court, parking lot, garden, office, or warehouse, CHZ lighting has you covered.</p>
+                </div>
+                <a href="pages/productos.html" class="btn-read-more">READ MORE</a>
+            </div>
+
+            <!-- CATEGORÍA TABS -->
+            <div class="productos-tabs" id="tabs-container"></div>
+
+            <!-- GRID DE PRODUCTOS -->
+            <div class="productos-grid-destacados" id="productos-grid-destacados"></div>
+        </div>
+    </section>
+
+    <!-- MODAL DE PRODUCTO -->
+    <div id="modal-producto" class="modal-producto">
+        <div class="modal-producto-content">
+            <button class="modal-close" onclick="cerrarModal()">✕</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Floating Contact Widget Button -->
+    <button class="contact-widget-button" id="contactWidgetBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 3 .97 4.29L2 22l6.18-.97C9.29 21.94 10.74 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.1 0-2.12-.25-3.03-.68l-.22-.12-2.26.35.36-2.27-.13-.22C4.25 14.12 4 13.1 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z"/>
+            <circle cx="12" cy="12" r="10" stroke="currentColor" fill="none" stroke-width="1.5"/>
+        </svg>
+    </button>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="contact-modal">
+        <div class="contact-modal-content">
+            <div class="contact-modal-header">
+                <div>
+                    <h2>Contáctanos</h2>
+                    <p>Nos encantaría escuchar de ti</p>
+                </div>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="contact-modal-body">
+                <div class="success-message-modal" id="successMessageModal">
+                    ✓ ¡Mensaje enviado correctamente! Nos contactaremos pronto.
+                </div>
+                <form id="quickContactForm">
+                    <div class="form-group">
+                        <label for="qName">* Nombre</label>
+                        <input type="text" id="qName" name="nombre" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="qEmail">* Email</label>
+                        <input type="email" id="qEmail" name="email" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="qPhone">* Teléfono</label>
+                        <input type="tel" id="qPhone" name="telefono" placeholder="+506 XXXX-XXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="qMessage">* Mensaje</label>
+                        <textarea id="qMessage" name="mensaje" placeholder="Cuéntanos tu consulta..." required></textarea>
+                    </div>
+                    <button type="submit">Enviar Consulta</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="faq-container">
+            <div class="faq-header">
+                <h2 class="faq-title">Preguntas Frecuentes</h2>
+                <p class="faq-subtitle">Resolvemos tus dudas sobre iluminación LED profesional</p>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>¿Cuánto ahorro con LED vs tradicional?</span>
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    Con iluminación LED profesional, los ahorros típicos son:
+                    <br><br>
+                    • <strong>75-90% menos consumo energético</strong> comparado con sistemas tradicionales de halógeno e incandescencia
+                    <br>• <strong>50-70% menos</strong> comparado con fluorescentes convencionales
+                    <br>• La inversión se recupera en 2-4 años gracias a los ahorros en electricidad
+                    <br>• Proyectos grandes ahorran entre $5,000 y $50,000 anuales
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>¿Cuánto dura una instalación LED?</span>
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    El tiempo de instalación depende de la escala del proyecto:
+                    <br><br>
+                    • <strong>Espacios pequeños:</strong> 1-3 días
+                    <br>• <strong>Oficinas/locales comerciales:</strong> 5-10 días
+                    <br>• <strong>Proyectos industriales:</strong> 2-6 semanas
+                    <br>• <strong>Proyectos urbanos/grandes:</strong> 1-3 meses (según complejidad)
+                    <br><br>
+                    Realizamos trabajos sin interrumpir tus operaciones, generalmente en horarios nocturnos o programados según tus necesidades.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>¿Dan garantía en los proyectos?</span>
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    Sí, ofrecemos garantías completas:
+                    <br><br>
+                    • <strong>Garantía de manufactura:</strong> 5-10 años en luminarias LED
+                    <br>• <strong>Garantía de instalación:</strong> 3 años en trabajo de mano de obra
+                    <br>• <strong>Garantía de rendimiento:</strong> Funcionamiento óptimo según especificaciones
+                    <br>• <strong>Servicio técnico gratuito:</strong> Durante el período de garantía
+                    <br><br>
+                    Todos nuestros productos son de marcas certificadas internacionalmente con protección extendida disponible.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    <span>¿Trabajan en todo el país?</span>
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer">
+                    <strong>Sí, trabajamos en todo Costa Rica.</strong>
+                    <br><br>
+                    • Proyectos en San José, Alajuela, Cartago, Heredia y sus alrededores
+                    <br>• Cobertura en Puntarenas, Guanacaste, Limón y zona Sur
+                    <br>• Transporte e instalación incluidos en presupuestos fuera del GAM
+                    <br>• Coordinación de equipos locales para proyectos grandes
+                    <br><br>
+                    Contáctanos para una consulta gratuita y presupuesto personalizado para tu ubicación.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/50688966994?text=Hola%20Kenneth,%20me%20gustaría%20consultar%20sobre%20soluciones%20de%20iluminación%20LED" 
+       target="_blank" class="whatsapp-widget-button" title="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Iluminacióncr-CHz</h3>
+                    <p>Soluciones Profesionales de Iluminación LED</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><strong>Kenneth Cooper</strong></p>
+                    <p>📞 Teléfono: <a href="tel:+50688966994">+506 8896 6994</a></p>
+                    <p>📧 Email: <a href="mailto:info@iluminacioncr.com">info@iluminacioncr.com</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="pages/productos.html">Productos</a></li>
+                        <li><a href="pages/servicios.html">Servicios</a></li>
+                        <li><a href="pages/about-us.html">Sobre Nosotros</a></li>
+                        <li><a href="pages/contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Iluminacióncr-CHz. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script global - DEBE IR ANTES del módulo -->
+    <script>
+        window.irALogin = function() {
+            window.location.href = 'login.html';
+        };
+
+        // Toggle search overlay
+        window.toggleSearch = function() {
+            const overlay = document.getElementById('search-overlay');
+            const input = document.getElementById('search-input');
+            overlay.classList.toggle('active');
+            
+            if (overlay.classList.contains('active')) {
+                setTimeout(() => input.focus(), 300);
+            }
+        };
+
+        // Toggle language dropdown
+        window.toggleLanguage = function() {
+            const dropdown = document.getElementById('language-dropdown');
+            dropdown.classList.toggle('active');
+        };
+
+        // Change language
+        let currentLang = 'es';
+        window.changeLanguage = function(lang) {
+            currentLang = lang;
+            
+            // Update active state
+            document.querySelectorAll('.lang-option').forEach(opt => {
+                opt.classList.remove('active');
+                if (opt.dataset.lang === lang) {
+                    opt.classList.add('active');
+                }
+            });
+            
+            // Close dropdown
+            document.getElementById('language-dropdown').classList.remove('active');
+            
+            // Translate content
+            translatePage(lang);
+        };
+
+        function translatePage(lang) {
+            const translations = {
+                es: {
+                    inicio: 'Inicio',
+                    aboutUs: 'About Us',
+                    productos: 'Productos',
+                    servicios: 'Servicios',
+                    contacto: 'Contacto',
+                    searchPlaceholder: 'Buscar productos...',
+                    heroTitle: 'Iluminación LED Profesional para Proyectos Exigentes',
+                    heroDesc: 'Diseñamos, suministramos e instalamos sistemas LED de alto rendimiento para espacios industriales, comerciales y urbanos.',
+                    requestAdvice: 'Solicitar asesoría'
+                },
+                en: {
+                    inicio: 'Home',
+                    aboutUs: 'About Us',
+                    productos: 'Products',
+                    servicios: 'Services',
+                    contacto: 'Contact',
+                    searchPlaceholder: 'Search products...',
+                    heroTitle: 'Professional LED Lighting for Demanding Projects',
+                    heroDesc: 'We design, supply and install high-performance LED systems for industrial, commercial and urban spaces.',
+                    requestAdvice: 'Request consultation'
+                }
+            };
+
+            const t = translations[lang];
+            
+            // Update menu
+            const menuLinks = document.querySelectorAll('.menu a');
+            if (menuLinks[0]) menuLinks[0].textContent = t.inicio;
+            if (menuLinks[1]) menuLinks[1].textContent = t.aboutUs;
+            if (menuLinks[2]) menuLinks[2].textContent = t.productos;
+            if (menuLinks[3]) menuLinks[3].textContent = t.servicios;
+            if (menuLinks[4]) menuLinks[4].textContent = t.contacto;
+            
+            // Update search placeholder
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) searchInput.placeholder = t.searchPlaceholder;
+            
+            // Update hero section
+            const heroTitle = document.querySelector('.hero-content h2');
+            if (heroTitle) heroTitle.textContent = t.heroTitle;
+            
+            const heroDesc = document.querySelector('.hero-content p');
+            if (heroDesc) heroDesc.textContent = t.heroDesc;
+            
+            const requestBtn = document.querySelector('.btn-access-primary');
+            if (requestBtn) requestBtn.textContent = t.requestAdvice;
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('#language-toggle') && !e.target.closest('#language-dropdown')) {
+                document.getElementById('language-dropdown').classList.remove('active');
+            }
+        });
+
+        // Close search with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('search-overlay').classList.remove('active');
+            }
+        });
+
+        // ==================== TOGGLE FAQ ====================
+        window.toggleFAQ = function(button) {
+            const answer = button.nextElementSibling;
+            const isActive = button.classList.contains('active');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-question').forEach(q => {
+                if (q !== button) {
+                    q.classList.remove('active');
+                    q.nextElementSibling.classList.remove('active');
+                }
+            });
+            
+            // Toggle current FAQ
+            if (isActive) {
+                button.classList.remove('active');
+                answer.classList.remove('active');
+            } else {
+                button.classList.add('active');
+                answer.classList.add('active');
+            }
+        };
+
+        // ==================== WIDGET DE CONTACTO ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactBtn = document.getElementById('contactWidgetBtn');
+            const contactModal = document.getElementById('contactModal');
+            const closeBtn = document.getElementById('closeModal');
+
+            // Abrir modal
+            if (contactBtn) {
+                contactBtn.addEventListener('click', () => {
+                    contactModal.style.display = 'block';
+                });
+            }
+
+            // Cerrar modal con X
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    contactModal.style.display = 'none';
+                });
+            }
+
+            // Cerrar modal si se hace clic fuera
+            window.addEventListener('click', (e) => {
+                if (e.target === contactModal) {
+                    contactModal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+    <script type="module">
+        import './js/main.js';
+        import { auth, db } from './js/firebase-config.js';
+        import { 
+            onAuthStateChanged, 
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+        import { 
+            collection, 
+            getDocs,
+            query
+        } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+        let productosCompletos = [];
+        let usuarioActual = null;
+
+        // Verificar autenticación
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                usuarioActual = user;
+            }
+        });
+
+        // Cargar productos
+        async function cargarProductos() {
+            try {
+                const q = query(collection(db, "productos"));
+                const querySnapshot = await getDocs(q);
+                
+                productosCompletos = [];
+                querySnapshot.forEach((doc) => {
+                    productosCompletos.push({
+                        id: doc.id,
+                        ...doc.data()
+                    });
+                });
+
+                mostrarProductos(productosCompletos);
+                mostrarProductosDestacados(productosCompletos);
+                crearTabs(productosCompletos);
+                actualizarFiltros();
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // Mostrar productos
+        function mostrarProductos(productos) {
+            const grid = document.getElementById('productos-grid');
+            document.getElementById('productos-count').textContent = `${productos.length} productos`;
+
+            if (productos.length === 0) {
+                grid.innerHTML = '<div class="sin-productos"><p>📭 No hay productos disponibles</p></div>';
+                return;
+            }
+
+            let html = '';
+            productos.forEach(prod => {
+                // Mostrar imagen si existe, si no usar emoji
+                const imagenHTML = prod.imagenURL 
+                    ? `<img src="${prod.imagenURL}" alt="${prod.nombre}" style="width: 100%; height: 100%; object-fit: cover;">` 
+                    : `<div style="font-size: 3rem; display: flex; align-items: center; justify-content: center; height: 100%;">${prod.icono || '💡'}</div>`;
+                
+                html += `
+                    <div class="producto-card">
+                        <div class="producto-imagen">${imagenHTML}</div>
+                        <div class="producto-info">
+                            <p class="producto-categoria">${prod.categoria || 'Iluminación'}</p>
+                            <h3 class="producto-nombre">${prod.nombre}</h3>
+                            <p class="producto-descripcion">${prod.descripcion}</p>
+                            <div class="producto-rating">⭐ ${prod.rating || '4.5'}/5</div>
+                            <div class="producto-acciones">
+                                <button style="background: white; color: #0066cc; border: 2px solid #0066cc; padding: 10px 18px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.5px;" onclick="verProducto('${prod.id}')">Ver Detalles</button>
+                                <button style="background: #FF6B35; color: white; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.5px;" onclick="solicitudCotizacion('${prod.id}', '${prod.nombre}')">Cotizar</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+        }
+
+        // Mostrar productos destacados
+        function mostrarProductosDestacados(productos) {
+            const grid = document.getElementById('productos-grid-destacados');
+            if (!grid) return;
+
+            if (productos.length === 0) {
+                grid.innerHTML = '<div style="text-align: center; color: var(--text-light); grid-column: 1/-1;">No hay productos disponibles</div>';
+                return;
+            }
+
+            let html = '';
+            productos.slice(0, 8).forEach(prod => {
+                const imagenHTML = prod.imagenURL 
+                    ? `<img src="${prod.imagenURL}" alt="${prod.nombre}">` 
+                    : `<div style="font-size: 3rem; display: flex; align-items: center; justify-content: center;">${prod.icono || '💡'}</div>`;
+                
+                html += `
+                    <div class="producto-card-destacado" onclick="verProducto('${prod.id}')">
+                        <div class="producto-imagen-destacado">
+                            ${imagenHTML}
+                        </div>
+                        <div class="producto-info-destacado">
+                            <h4 class="producto-nombre-destacado">${prod.nombre}</h4>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+        }
+
+        // Crear tabs de categorías
+        function crearTabs(productos) {
+            const tabsContainer = document.getElementById('tabs-container');
+            if (!tabsContainer) return;
+
+            const categorias = [...new Set(productos.map(p => p.categoria || 'Iluminación'))];
+            let html = '<button class="tab-btn active" onclick="filtrarPorCategoriaTab(\'Todos\')">Todos</button>';
+            
+            categorias.forEach(cat => {
+                html += `<button class="tab-btn" onclick="filtrarPorCategoriaTab('${cat}')">${cat}</button>`;
+            });
+
+            tabsContainer.innerHTML = html;
+        }
+
+        // Filtrar por categoría en tabs
+        window.filtrarPorCategoriaTab = function(categoria) {
+            // Actualizar tab activo
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filtrar y mostrar productos
+            let filtrados = categoria === 'Todos' 
+                ? productosCompletos 
+                : productosCompletos.filter(p => p.categoria === categoria);
+            
+            mostrarProductosDestacados(filtrados);
+        };
+
+        // Ver producto
+        window.verProducto = function(id) {
+            const prod = productosCompletos.find(p => p.id === id);
+            if (!prod) return;
+
+            // Mostrar imagen si existe, si no usar placeholder
+            const imagenHTML = prod.imagenURL 
+                ? `<img src="${prod.imagenURL}" alt="${prod.nombre}" style="width: 100%; height: 400px; object-fit: contain; background: #f9f9f9; border-radius: 8px;">` 
+                : `<div style="width: 100%; height: 400px; background: #f0f0f0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 5rem;">${prod.icono || '⚙️'}</div>`;
+
+            const html = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+                    <div>
+                        ${imagenHTML}
+                    </div>
+                    <div>
+                        <p style="color: #0066cc; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 1rem 0;">${prod.categoria || 'Producto'}</p>
+                        <h2 style="color: var(--secondary-color); font-size: 1.8rem; margin: 0 0 1.5rem 0; line-height: 1.3;">${prod.nombre}</h2>
+                        <p style="color: var(--text-light); line-height: 1.7; margin-bottom: 2rem; font-size: 0.95rem;">${prod.descripcion}</p>
+                        
+                        ${prod.caracteristicas ? `<div style="background: #f5f5f5; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                            <p style="font-weight: 700; color: var(--secondary-color); margin-top: 0; margin-bottom: 1rem;">Características principales:</p>
+                            <p style="color: var(--text-light); line-height: 1.8; margin: 0;">${prod.caracteristicas}</p>
+                        </div>` : ''}
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <button style="background: white; color: #0066cc; border: 2px solid #0066cc; padding: 14px 24px; border-radius: 6px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px;" onclick="cerrarModal()">Cerrar</button>
+                            <button style="background: #FF6B35; color: white; border: none; padding: 14px 24px; border-radius: 6px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px;" onclick="solicitudCotizacion('${prod.id}', '${prod.nombre}'); cerrarModal();">SOLICITAR COTIZACIÓN</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('modal-body').innerHTML = html;
+            document.getElementById('modal-producto').classList.add('active');
+        };
+
+        window.cerrarModal = function() {
+            document.getElementById('modal-producto').classList.remove('active');
+        };
+
+        window.solicitudCotizacion = function(productoId, productoNombre) {
+            // Obtener el producto
+            const prod = productosCompletos.find(p => p.id === productoId);
+            if (!prod) return;
+
+            // Llenar el formulario con el producto
+            document.getElementById('qMessage').value = `Solicito cotización para: ${productoNombre}\n\nCaracterísticas requeridas: `;
+            
+            // Abrir el modal de contacto
+            document.getElementById('contactModal').style.display = 'block';
+            
+            // Hacer focus en el nombre
+            setTimeout(() => {
+                document.getElementById('qName').focus();
+            }, 100);
+        };
+
+        function actualizarFiltros() {
+            const categorias = [...new Set(productosCompletos.map(p => p.categoria || 'Iluminación'))];
+            const select = document.getElementById('filtro-categoria');
+            
+            categorias.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat;
+                option.textContent = cat;
+                select.appendChild(option);
+            });
+        }
+
+        window.filtrarProductos = function() {
+            const categoria = document.getElementById('filtro-categoria').value;
+            const precioMax = parseFloat(document.getElementById('filtro-precio').value) || Infinity;
+            const busqueda = document.getElementById('busqueda').value.toLowerCase();
+
+            let filtrados = productosCompletos.filter(p => {
+                const coincideCategoria = !categoria || p.categoria === categoria;
+                const coincidePrecio = p.precio <= precioMax;
+                const coincideBusqueda = !busqueda || p.nombre.toLowerCase().includes(busqueda) || p.descripcion.toLowerCase().includes(busqueda);
+                return coincideCategoria && coincidePrecio && coincideBusqueda;
+            });
+
+            mostrarProductos(filtrados);
+        };
+
+        document.getElementById('busqueda').addEventListener('input', filtrarProductos);
+
+        // Enviar formulario de contacto
+        if (quickContactForm) {
+            quickContactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                try {
+                    const { addDoc, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js');
+                    
+                    // Obtener email del usuario logueado o del formulario
+                    const userEmail = usuarioActual ? usuarioActual.email : document.getElementById('qEmail').value;
+                    
+                    await addDoc(collection(db, 'contactos'), {
+                        nombre: document.getElementById('qName').value,
+                        email: userEmail,
+                        telefono: document.getElementById('qPhone').value,
+                        mensaje: document.getElementById('qMessage').value,
+                        fecha: serverTimestamp(),
+                        estado: 'pendiente',
+                        leida: false
+                    });
+
+                    // Mostrar éxito
+                    if (successMessageModal) {
+                        successMessageModal.style.display = 'block';
+                    }
+                    quickContactForm.reset();
+
+                    setTimeout(() => {
+                        if (successMessageModal) {
+                            successMessageModal.style.display = 'none';
+                        }
+                        contactModal.style.display = 'none';
+                    }, 3000);
+
+                    console.log('✓ Cotización guardada exitosamente');
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Error al enviar. Intenta nuevamente.');
+                }
+            });
+        }
+
+        cargarProductos();
+    </script>
+</body>
+</html>

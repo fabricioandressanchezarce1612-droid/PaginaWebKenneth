@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Contactos | Lumina</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .admin-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 1rem;
+        }
+
+        .admin-header h2 {
+            margin: 0;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-admin {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-descargar {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-descargar:hover {
+            background-color: #0047a3;
+        }
+
+        .btn-limpiar {
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        .btn-limpiar:hover {
+            background-color: #e63946;
+        }
+
+        .estadisticas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card h3 {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .numero {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .tabla-contactos {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: var(--shadow);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .tabla-contactos thead {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #2a2a2a 100%);
+            color: white;
+        }
+
+        .tabla-contactos th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .tabla-contactos td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tabla-contactos tr:hover {
+            background-color: var(--light-bg);
+        }
+
+        .tipo-servicio {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .tipo-venta { background: #e3f2fd; color: #1976d2; }
+        .tipo-diseño { background: #f3e5f5; color: #7b1fa2; }
+        .tipo-inspeccion { background: #e0f2f1; color: #00796b; }
+        .tipo-mejora { background: #fff3e0; color: #e65100; }
+        .tipo-otro { background: #f1f1f1; color: #424242; }
+
+        .sin-contactos {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+
+        .sin-contactos p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .mensaje-info {
+            background: #e3f2fd;
+            border-left: 4px solid var(--accent-color);
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: 4px;
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            .tabla-contactos {
+                font-size: 0.9rem;
+            }
+
+            .tabla-contactos th,
+            .tabla-contactos td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .admin-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .admin-actions {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .btn-admin {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado/Navegación -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1 style="color: var(--primary-color); font-size: 1.8rem; margin: 0;">LUMINA PRO</h1>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección Admin -->
+    <section class="contenido-pagina">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h2>Panel de Contactos</h2>
+                <div class="admin-actions">
+                    <button class="btn-admin btn-descargar" onclick="descargarCSV()">Descargar CSV</button>
+                    <button class="btn-admin btn-limpiar" onclick="limpiarContactos()">Limpiar Todo</button>
+                </div>
+            </div>
+
+            <div class="mensaje-info">
+                <strong>Nota:</strong> Los contactos se guardan en la base de datos. Puedes descargar un respaldo en CSV.
+            </div>
+
+            <div class="estadisticas">
+                <div class="stat-card">
+                    <h3>Total de Contactos</h3>
+                    <div class="numero" id="total-contactos">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Últimos 7 días</h3>
+                    <div class="numero" id="ultimos-7dias">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Servicio Más Solicitado</h3>
+                    <div class="numero" id="servicio-mas-solicitado">-</div>
+                </div>
+            </div>
+
+            <div id="tabla-container"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Lumina. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { db } from '../js/firebase-config.js';
+        import {
+            collection,
+            query,
+            orderBy,
+            onSnapshot,
+            deleteDoc,
+            doc,
+            getDocs
+        } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+        let contactosCache = [];
+
+        // Cargar y mostrar contactos (tiempo real)
+        const q = query(collection(db, "contactos"), orderBy("fecha", "desc"));
+        onSnapshot(q, (snapshot) => {
+            contactosCache = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderContactos(contactosCache);
+        });
+
+        function renderContactos(contactos) {
+            const contenedor = document.getElementById('tabla-container');
+
+            if (!contactos || contactos.length === 0) {
+                contenedor.innerHTML = '<div class="sin-contactos"><p>No hay contactos aún</p></div>';
+                actualizarEstadisticas([]);
+                return;
+            }
+
+            // Crear tabla
+            let html = '<table class="tabla-contactos"><thead><tr>';
+            html += '<th>Nombre</th><th>Email</th><th>Teléfono</th><th>Empresa</th><th>Mensaje</th><th>Fecha</th><th>Acciones</th>';
+            html += '</tr></thead><tbody>';
+
+            contactos.forEach((contacto) => {
+                const fecha = contacto.fecha?.toDate
+                    ? contacto.fecha.toDate().toLocaleString('es-CR')
+                    : (contacto.fecha || '-');
+
+                html += `<tr>
+                    <td>${contacto.nombre || '-'}</td>
+                    <td>${contacto.email || '-'}</td>
+                    <td>${contacto.telefono || '-'}</td>
+                    <td>${contacto.empresa || '-'}</td>
+                    <td>${(contacto.mensaje || '').toString().replace(/\n/g, '<br>')}</td>
+                    <td>${fecha}</td>
+                    <td><button class="btn-admin btn-limpiar" onclick="eliminarContacto('${contacto.id}')" style="padding:4px 8px; font-size:0.8rem;">Eliminar</button></td>
+                </tr>`;
+            });
+
+            html += '</tbody></table>';
+            contenedor.innerHTML = html;
+            actualizarEstadisticas(contactos);
+        }
+
+        // Actualizar estadísticas
+        function actualizarEstadisticas(contactos) {
+            // Total
+            document.getElementById('total-contactos').textContent = contactos.length;
+
+            // Últimos 7 días
+            const hace7dias = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+            const ultimos7 = contactos.filter(c => {
+                const fecha = c.fecha?.toDate ? c.fecha.toDate() : new Date(c.fecha);
+                return fecha > hace7dias;
+            }).length;
+            document.getElementById('ultimos-7dias').textContent = ultimos7;
+
+            // Servicio más solicitado (no aplica si solo hay mensajes)
+            document.getElementById('servicio-mas-solicitado').textContent = '-';
+        }
+
+        // Eliminar contacto
+        window.eliminarContacto = async function(id) {
+            if (confirm('¿Eliminar este contacto?')) {
+                await deleteDoc(doc(db, "contactos", id));
+            }
+        };
+
+        // Descargar como CSV
+        window.descargarCSV = async function() {
+            const snapshot = await getDocs(query(collection(db, "contactos"), orderBy("fecha", "desc")));
+            const contactos = snapshot.docs.map((d) => d.data());
+            if (contactos.length === 0) {
+                alert('No hay contactos para descargar');
+                return;
+            }
+
+            let csv = 'Nombre,Email,Teléfono,Empresa,Mensaje,Fecha\n';
+            contactos.forEach(c => {
+                const fecha = c.fecha?.toDate ? c.fecha.toDate().toISOString() : (c.fecha || '');
+                csv += `"${c.nombre || ''}","${c.email || ''}","${c.telefono || ''}","${c.empresa || ''}","${(c.mensaje || '').toString().replace(/\n/g, ' ')}","${fecha}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `contactos-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+
+        // Limpiar todos los contactos
+        window.limpiarContactos = async function() {
+            if (confirm('¿Eliminar TODOS los contactos? Esta acción no se puede deshacer.')) {
+                const snapshot = await getDocs(collection(db, "contactos"));
+                const borrar = snapshot.docs.map((d) => deleteDoc(doc(db, "contactos", d.id)));
+                await Promise.all(borrar);
+                alert('Todos los contactos han sido eliminados.');
+            }
+        };
+    </script>
+</body>
+</html>
